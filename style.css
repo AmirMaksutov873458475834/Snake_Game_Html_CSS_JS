@@ -1,0 +1,40 @@
+body {
+  margin: 0;
+  background: #111;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+canvas {
+  background: #222;
+  border: 2px solid lime;
+  box-shadow: 0 0 15px lime;
+}
+
+/* кнопки */
+.controls {
+  margin-top: 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.controls button {
+  width: 60px;
+  height: 60px;
+  font-size: 20px;
+  margin: 3px;
+  border: none;
+  border-radius: 10px;
+  background: #333;
+  color: white;
+}
+
+.controls button:active {
+  background: lime;
+  color: black;
+}
