@@ -28,8 +28,8 @@ function setDirection(dir) {
 
 function spawnFood() {
   return {
-    x: Math.floor(Math.random() * 20) * box,
-    y: Math.floor(Math.random() * 20) * box
+    x: Math.floor(Math.random() * 10) * box,
+    y: Math.floor(Math.random() * 10) * box
   };
 }
 
@@ -72,7 +72,7 @@ function draw() {
     collision(newHead, snake)
   ) {
     clearInterval(game);
-    alert("Игра окончена! Счёт: " + score);
+    alert("Закрой ебало Игра окончена! Счёт: " + score);
   }
 
   snake.unshift(newHead);
