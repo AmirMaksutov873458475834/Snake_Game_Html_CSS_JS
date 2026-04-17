@@ -28,8 +28,8 @@ function setDirection(dir) {
 
 function spawnFood() {
   return {
-    x: Math.floor(Math.random() * 10) * box,
-    y: Math.floor(Math.random() * 10) * box
+    x: Math.floor(Math.random() * 20) * box,
+    y: Math.floor(Math.random() * 20) * box
   };
 }
 
@@ -47,7 +47,7 @@ function draw() {
   });
 
   ctx.fillStyle = "red";
-  ctx.fillRect(food.x, food.y, box, box);
+  ctx.fillRect(food.x - 10, food.y - 10, box, box);
 
   let headX = snake[0].x;
   let headY = snake[0].y;
@@ -59,16 +59,18 @@ function draw() {
 
   let newHead = { x: headX, y: headY };
 
-  if (headX === food.x && headY === food.y) {
+  if (headX === (food.x - 20) && headY === (food.y - 20)) {
     score++;
+    food = spawnFood();
+    food = spawnFood();
     food = spawnFood();
   } else {
     snake.pop();
   }
 
   if (
-    headX < 0 || headY < 0 ||
-    headX >= 400 || headY >= 400 ||
+    headX < -20 || headY < -20 ||
+    headX >= 420 || headY >= 420 ||
     collision(newHead, snake)
   ) {
     clearInterval(game);
